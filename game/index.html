@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter Loom — weave words from a living thread</title>
+<meta name="description" content="Letter Loom: an original word game. Weave words from a thread of letter tiles, chain combos, catch the golden tile, beat the clock.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app" class="app">
+  <header class="topbar">
+    <div class="brand">
+      <h1>Letter Loom</h1>
+      <p class="tagline">Weave words from a living thread of letters.</p>
+    </div>
+    <div class="top-actions">
+      <button id="sound-btn" type="button" class="icon-btn" aria-label="Toggle sound">♪</button>
+      <button id="help-btn" type="button" class="icon-btn" aria-label="How to play">?</button>
+    </div>
+  </header>
+
+  <section id="hud" class="hud" aria-label="Score, time, combo and words woven"></section>
+
+  <main class="board">
+    <div id="wordbar" class="wordbar">
+      <div id="word" class="word empty" aria-live="polite">—</div>
+      <p id="word-hint" class="word-hint">Tap a tile to start your thread, then tap tiles next to it.</p>
+      <div class="word-actions">
+        <button id="weave-btn" type="button" class="action-btn primary">Weave ⏎</button>
+        <button id="clear-btn" type="button" class="action-btn">Clear ⎋</button>
+      </div>
+      <p id="message" class="message" aria-live="polite"> </p>
+    </div>
+
+    <div id="thread" class="thread" role="group" aria-label="Thread of letters"></div>
+    <p class="thread-note">Tap tiles next to each other — the weave is one unbroken thread. Golden tiles score double.</p>
+
+    <section class="woven" aria-label="Words woven">
+      <h2>Woven words</h2>
+      <ol id="woven-list" class="woven-list"></ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Keyboard: type a letter to pick it · Enter weaves · Backspace undoes · Esc clears. No install, no network — just letters.</p>
+  </footer>
+
+  <div id="overlay" class="overlay hidden">
+    <div id="overlay-panel" class="overlay-panel" role="dialog" aria-modal="true"></div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
